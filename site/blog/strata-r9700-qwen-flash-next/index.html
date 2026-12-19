@@ -1,0 +1,336 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1E1E20" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#F3F4F0" media="(prefers-color-scheme: light)"><script>
+	// Apply the theme before the first paint: the saved choice, else the OS setting.
+	(function () {
+		var t = null;
+		try { t = localStorage.getItem('bsl-theme'); } catch (e) {}
+		if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+		if (t === 'light') document.documentElement.setAttribute('data-bsl-theme', 'light');
+	})();
+</script><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="sitemap" href="/sitemap-index.xml"><link rel="alternate" type="application/rss+xml" title="BitSparkLabs" href="https://www.bitsparklabs.com/rss.xml"><meta name="generator" content="Astro v7.5.1"><style>@font-face{font-family:Inter-06af4c8495ed91b3;src:url("/_astro/fonts/1b7f9e9ed1336270.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:Inter-06af4c8495ed91b3;src:url("/_astro/fonts/3f8081bd89774a0a.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:500;font-style:normal;}@font-face{font-family:Inter-06af4c8495ed91b3;src:url("/_astro/fonts/a28d76808fe0f5dc.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:600;font-style:normal;}@font-face{font-family:Inter-06af4c8495ed91b3;src:url("/_astro/fonts/ee66efa4349e81bf.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:700;font-style:normal;}@font-face{font-family:"Inter-06af4c8495ed91b3 fallback: Arial";src:local("Arial");font-display:swap;font-weight:400;font-style:normal;size-adjust:107.1194%;ascent-override:90.4365%;descent-override:22.518%;line-gap-override:0%;}@font-face{font-family:"Inter-06af4c8495ed91b3 fallback: Arial";src:local("Arial");font-display:swap;font-weight:500;font-style:normal;size-adjust:107.1194%;ascent-override:90.4365%;descent-override:22.518%;line-gap-override:0%;}@font-face{font-family:"Inter-06af4c8495ed91b3 fallback: Arial";src:local("Arial");font-display:swap;font-weight:500;font-style:normal;size-adjust:107.1194%;ascent-override:90.4365%;descent-override:22.518%;line-gap-override:0%;}@font-face{font-family:"Inter-06af4c8495ed91b3 fallback: Arial";src:local("Arial Bold");font-display:swap;font-weight:700;font-style:normal;size-adjust:99.4914%;ascent-override:97.3703%;descent-override:24.2444%;line-gap-override:0%;}:root{--font-inter:Inter-06af4c8495ed91b3,"Inter-06af4c8495ed91b3 fallback: Arial",system-ui,sans-serif;}</style><link rel="preload" href="/_astro/fonts/1b7f9e9ed1336270.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/_astro/fonts/3f8081bd89774a0a.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/_astro/fonts/a28d76808fe0f5dc.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/_astro/fonts/ee66efa4349e81bf.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"IBM Plex Mono-4a832f0d1ffd1cdd";src:url("/_astro/fonts/3808badfc5a9cc49.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:"IBM Plex Mono-4a832f0d1ffd1cdd";src:url("/_astro/fonts/3b6e9940e430c4f4.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:500;font-style:normal;}@font-face{font-family:"IBM Plex Mono-4a832f0d1ffd1cdd fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:400;font-style:normal;size-adjust:99.9837%;ascent-override:102.5167%;descent-override:27.5045%;}@font-face{font-family:"IBM Plex Mono-4a832f0d1ffd1cdd fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:500;font-style:normal;size-adjust:99.9837%;ascent-override:102.5167%;descent-override:27.5045%;}:root{--font-plex-mono:"IBM Plex Mono-4a832f0d1ffd1cdd","IBM Plex Mono-4a832f0d1ffd1cdd fallback: Courier New",monospace;}</style><style>@font-face{font-family:"Instrument Serif-101fa418fb483dcf";src:url("/_astro/fonts/bd02fabafbc402bc.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:"Instrument Serif-101fa418fb483dcf";src:url("/_astro/fonts/6d3166bd82432b02.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:italic;}@font-face{font-family:"Instrument Serif-101fa418fb483dcf fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:400;font-style:normal;size-adjust:83.9385%;ascent-override:117.9435%;descent-override:36.9318%;line-gap-override:0%;}:root{--font-serif:"Instrument Serif-101fa418fb483dcf","Instrument Serif-101fa418fb483dcf fallback: Times New Roman",Georgia,serif;}</style><link rel="preload" href="/_astro/fonts/bd02fabafbc402bc.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/_astro/fonts/6d3166bd82432b02.woff2" as="font" type="font/woff2" crossorigin><link rel="canonical" href="https://www.bitsparklabs.com/blog/strata-r9700-qwen-flash-next/"><title>An 84 GB model on one 32 GB card: tuning Strata on a Radeon AI PRO R9700 · BitSparkLabs</title><meta name="description" content="I run Qwen3.8-Flash-Next on a single Radeon AI PRO R9700 by streaming its experts from system RAM. Three settings took decode from 29.6 to 76.2 tokens per second. A month later, a calibration that stopped applying cost a third of that speed, and a new calibration won it back."><meta property="og:type" content="website"><meta property="og:site_name" content="BitSparkLabs"><meta property="og:url" content="https://www.bitsparklabs.com/blog/strata-r9700-qwen-flash-next/"><meta property="og:title" content="An 84 GB model on one 32 GB card: tuning Strata on a Radeon AI PRO R9700 · BitSparkLabs"><meta property="og:description" content="I run Qwen3.8-Flash-Next on a single Radeon AI PRO R9700 by streaming its experts from system RAM. Three settings took decode from 29.6 to 76.2 tokens per second. A month later, a calibration that stopped applying cost a third of that speed, and a new calibration won it back."><meta property="og:image" content="https://www.bitsparklabs.com/og-logo.png"><meta property="og:image:alt" content="BitSparkLabs logo"><meta name="twitter:card" content="summary"><link rel="stylesheet" href="/_astro/Base.Ce8zqjKN.css"></head><body class="bsl-editorial"><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><nav class="container bsl-navbar-float nav" aria-label="Main"><a class="brand" href="/"><span class="bsl-logo" style="width:34px;height:34px"><img src="/logo-64.png" alt width="34" height="34" decoding="async"></span><span class="brand-name">bitSpark<small>Labs</small></span></a><ul class="nav-links"><li><a href="/blog/" aria-current="page">Notes</a></li><li><a href="/projects/">Projects</a></li><li><a href="/about/">About</a></li><li><a href="https://github.com/bitsparklabs" rel="me noopener">GitHub</a></li></ul><button type="button" class="bsl-theme-toggle" id="theme-toggle" aria-label="Switch between dark and light theme" title="Switch theme"><span class="icon-sun" aria-hidden="true">&#9728;</span><span class="icon-moon" aria-hidden="true">&#9790;</span></button></nav></header><script type="module">var e=document.documentElement;document.getElementById(`theme-toggle`)?.addEventListener(`click`,()=>{let t=e.getAttribute(`data-bsl-theme`)!==`light`;t?e.setAttribute(`data-bsl-theme`,`light`):e.removeAttribute(`data-bsl-theme`);try{localStorage.setItem(`bsl-theme`,t?`light`:`dark`)}catch{}});</script><main id="main"><article class="container prose post"><header class="post-header"><p class="post-meta"><time datetime="2026-12-14T00:00:00.000Z">2026-12-14</time></p><h1 class="bsl-display bsl-display-lg">An 84 GB model on one 32 GB card: tuning Strata on a Radeon AI PRO R9700</h1><p class="bsl-lede">I run Qwen3.8-Flash-Next on a single Radeon AI PRO R9700 by streaming its experts from system RAM. Three settings took decode from 29.6 to 76.2 tokens per second. A month later, a calibration that stopped applying cost a third of that speed, and a new calibration won it back.</p><p class="tags"><span class="bsl-chip">benchmark</span><span class="bsl-chip">local-llm</span><span class="bsl-chip">amd</span></p><div class="stat-block"><div class="stat-grid"><div class="bsl-stat"><div class="bsl-stat-label">Decode</div><div class="bsl-stat-value">81.2</div><div class="bsl-stat-unit">tok/s · agent session</div></div><div class="bsl-stat"><div class="bsl-stat-label">Prefill</div><div class="bsl-stat-value">2,807</div><div class="bsl-stat-unit">tok/s · 32K prompt</div></div><div class="bsl-stat"><div class="bsl-stat-label">First token</div><div class="bsl-stat-value">0.45</div><div class="bsl-stat-unit">s · short chat</div></div><div class="bsl-stat"><div class="bsl-stat-label">Context</div><div class="bsl-stat-value">262K</div><div class="bsl-stat-unit">tokens · int8 KV</div></div></div><p class="stat-note">Radeon AI PRO R9700 32 GB · IQ3_S · 12 vCPU VM · measured 2026-12-14</p></div></header><p>The model I wanted to run is Qwen3.8-Flash-Next. The quantization I wanted is ISTA-DASLab’s GSQ-RCO IQ3_S, which is 83.6 GB on disk. The card I had free is one AMD Radeon AI PRO R9700 with 32 GB of VRAM. On paper that does not fit, and for a dense model it would not.</p>
+<p>Flash-Next is a mixture-of-experts model. Each of its 48 layers has 512 routed experts, and only 10 of them run for any given token. So most of the weights sit idle on most tokens, and they do not all need to live on the GPU. <a href="https://github.com/Niko1221/Strata">Strata</a> is an open-source engine built around that idea. It keeps the experts that get used on the card, holds the rest in page-locked system RAM, and streams them in when a token needs them.</p>
+<p>This note is the tuning record for that setup. It covers what moved the number, what did not, and two settings that broke the engine.</p>
+<h2 id="the-setup">The setup</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What I run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPU</td>
+<td>AMD Radeon AI PRO R9700, 32 GB, passed through to a Proxmox VM</td>
+</tr>
+<tr>
+<td>VM</td>
+<td>12 vCPUs (6 for the first tuning passes), 60.8 GiB RAM during tuning (56.8 GiB now), Ubuntu 24.04</td>
+</tr>
+<tr>
+<td>Engine</td>
+<td>Strata v0.2.13, built from source for the HIP backend (gfx1201)</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>Qwen3.8-Flash-Next, ISTA-DASLab GSQ-RCO IQ3_S, 3.5 bits per weight</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>262,144 tokens, int8 KV cache, one request slot</td>
+</tr>
+<tr>
+<td>Drafting</td>
+<td>The model’s own MTP layer for speculative decoding</td>
+</tr>
+</tbody>
+</table>
+<p>The files for this setup are in <a href="https://github.com/bitsparklabs/qwen3.8-flash-next-strata-r9700-recipe">this repository</a>: the compose file, the <code>.env.example</code>, the image Dockerfile, and the host power cap.</p>
+<p>Every number below comes from Strata’s benchmark script, <code>tools/strata_bench.py --long</code>, run against the live server. It reports medians and ranges over three runs per test. “Short chat” is three short questions with up to 100 new tokens. “Agent session” is a system prompt with four tools and five turns that each add about 1,500 words of project text.</p>
+<h2 id="the-settings">The settings</h2>
+<p>These are the settings the server runs with today. The container reads them from environment variables, and the launcher turns them into engine flags.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Request slots</td>
+<td>1 (<code>STRATA_PARALLEL=1</code>)</td>
+<td>Each extra slot takes VRAM from the expert cache. See “Two slots” below.</td>
+</tr>
+<tr>
+<td>CPU pool workers</td>
+<td>7 (<code>--pool-workers 7</code>, from the calibration)</td>
+<td>The calibration measured this for the current setup. See “A month later”.</td>
+</tr>
+<tr>
+<td>Expert cache swaps</td>
+<td><code>--adapt-every 1 --adapt-swaps 160 --adapt-decay 0.97</code>, from the calibration</td>
+<td>Swaps experts into the cache more often. The calibration measured it faster than the default.</td>
+</tr>
+<tr>
+<td>Huge pages for the expert arena</td>
+<td>on (<code>STRATA_ARENA_THP=1</code>)</td>
+<td>Part of the first big gain</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>262,144 (<code>--max-context 262144</code>)</td>
+<td>The model’s native window</td>
+</tr>
+<tr>
+<td>KV cache</td>
+<td>int8 (<code>--kv int8</code>)</td>
+<td>Half the memory of 16-bit, without the recall risk of 4-bit</td>
+</tr>
+<tr>
+<td>Drafting</td>
+<td>MTP, 4 tokens, minimum probability 0.5 (<code>--mtp</code>, <code>--spec 4</code>, <code>--spec-min-p 0.5</code>)</td>
+<td>Better than DFlash2 for short chat on this card</td>
+</tr>
+<tr>
+<td>Expert cache and prompt chunk</td>
+<td>automatic (<code>--expert-cache auto</code>, <code>--prefill auto</code>)</td>
+<td>The manual chunk setting made things worse</td>
+</tr>
+<tr>
+<td>VRAM held back</td>
+<td>700 MiB (<code>--vram-reserve-mib 700</code>)</td>
+<td>Headroom so the card does not run out of memory</td>
+</tr>
+<tr>
+<td>Vision</td>
+<td>on (<code>--vision</code>)</td>
+<td>Picture input, added after the tuning passes</td>
+</tr>
+<tr>
+<td>Kernel tune</td>
+<td>skipped (<code>STRATA_TUNE=skip</code>)</td>
+<td>A quick tune gave no measurable gain</td>
+</tr>
+<tr>
+<td>GPU power limit</td>
+<td>250 W of 330 W</td>
+<td>Set after the tuning passes. The speed came back without removing it.</td>
+</tr>
+<tr>
+<td>Temperature</td>
+<td>0.6, set by my LLM proxy (server default 1.0)</td>
+<td>See below</td>
+</tr>
+</tbody>
+</table>
+<p>Sampling defaults on the server are temperature 1.0, top_p 0.95 and top_k 20. A client can override them for each request. My agents do not send a temperature, so until 2026-12-14 most of my real traffic sampled at 1.0. My LLM proxy now sets temperature 0.6 on this model’s route, and a request that sends its own temperature still overrides it. I have not yet run a quality test at 0.6. The benchmark script sends temperature 0, so none of these settings change any number in this note.</p>
+<h2 id="three-changes-did-all-of-it">Three changes did all of it</h2>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align: right">Short-chat decode (tok/s)</th>
+<th style="text-align: right">Short-chat worst run</th>
+<th style="text-align: right">Agent-session decode (tok/s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First boot, engine defaults</td>
+<td style="text-align: right">29.6</td>
+<td style="text-align: right">23.7</td>
+<td style="text-align: right">38.2</td>
+</tr>
+<tr>
+<td>One request slot, plus huge pages for the expert arena</td>
+<td style="text-align: right">55.2</td>
+<td style="text-align: right">26.3</td>
+<td style="text-align: right">54.9</td>
+</tr>
+<tr>
+<td>Two CPU pool workers instead of five</td>
+<td style="text-align: right">73.7</td>
+<td style="text-align: right">49.5</td>
+<td style="text-align: right">70.2</td>
+</tr>
+<tr>
+<td>6 to 12 vCPUs</td>
+<td style="text-align: right"><strong>76.2</strong></td>
+<td style="text-align: right"><strong>66.2</strong></td>
+<td style="text-align: right"><strong>80.1</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Decode is the median of nine runs. The worst run matters as much as the median. It went from 23.7 tok/s at first boot to 66.2. The expert cache hit rate went from 54-79% to 95-99.7%, so that axis has no headroom left.</p>
+<h3 id="one-request-slot">One request slot</h3>
+<p>The default is four concurrent request slots. On a 32 GB card those slots cost 14.61 GiB of VRAM. With four slots, the cache held 3,839 of the model’s 24,576 experts, about 16%. Decode spent most of its time waiting on system RAM.</p>
+<p>With one slot, the cache grew to 11,569 experts in 21.95 GiB, and short-chat decode went up 86%. I tested two slots later. See “Two slots” at the end.</p>
+<h3 id="two-cpu-workers-not-five">Two CPU workers, not five</h3>
+<p>This one turned my diagnosis around. Strata starts five expert-pool workers plus a host thread by default. That is six threads, and the VM had six vCPUs. The PCIe log showed the CPU path taking 107-118 µs per missed expert, so I assumed the CPU was starved and asked for more cores.</p>
+<p>Strata’s calibration tool (<code>strata engine calibrate --measure</code>) disagreed. Two workers measured 82.5 and 83.0 tok/s, and five measured 70.1 and 67.9. Fewer workers were faster, because six busy threads on six cores fight for every core. The full benchmark agreed. Short-chat decode reached 73.7 tok/s, and the worst run nearly doubled. I withdrew the request for more cores.</p>
+<h3 id="then-more-cores-anyway">Then more cores anyway</h3>
+<p>I gave the VM 12 of the host’s 24 threads later anyway, because they sat idle. The gain landed at the bottom of the range, not the top:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right">6 vCPU</th>
+<th style="text-align: right">12 vCPU</th>
+<th style="text-align: right">Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Short-chat decode</td>
+<td style="text-align: right">73.7</td>
+<td style="text-align: right">76.2</td>
+<td style="text-align: right">+3%</td>
+</tr>
+<tr>
+<td>Agent-session decode</td>
+<td style="text-align: right">70.2</td>
+<td style="text-align: right">80.1</td>
+<td style="text-align: right">+14%</td>
+</tr>
+<tr>
+<td>Short-chat worst run</td>
+<td style="text-align: right">49.5</td>
+<td style="text-align: right">66.2</td>
+<td style="text-align: right">+34%</td>
+</tr>
+<tr>
+<td>Agent-session worst run</td>
+<td style="text-align: right">52.1</td>
+<td style="text-align: right">59.1</td>
+<td style="text-align: right">+13%</td>
+</tr>
+<tr>
+<td>32K prompt (tok/s)</td>
+<td style="text-align: right">2,964</td>
+<td style="text-align: right">3,006</td>
+<td style="text-align: right">+1%</td>
+</tr>
+<tr>
+<td>First token, short chat</td>
+<td style="text-align: right">0.51 s</td>
+<td style="text-align: right">0.48 s</td>
+<td style="text-align: right">-6%</td>
+</tr>
+</tbody>
+</table>
+<p>Peak decode was never the problem. A cold turn that missed the cache and fell back to the CPU path was the problem, and the extra cores fixed that.</p>
+<p>At 12 cores, the calibration tool changed its answer: six workers measured best at 87.0 tok/s. The full benchmark said no. Six workers gave 75.8 short-chat against 76.2 for two, and the worst run dropped from 66.2 to 47.4. The calibration probe is a narrow decode loop. The benchmark mixes prefill, cache misses and multi-turn sessions, where six workers compete with the host thread and with prefill. I kept two workers. My rule now: calibration suggests, and the full benchmark decides.</p>
+<h2 id="what-did-not-work">What did not work</h2>
+<p><strong>DFlash2 drafting.</strong> Strata recommends DFlash2 for this model, and it needs less VRAM than the MTP layer. On this card it traded one workload for the other. Short-chat decode fell from 73.7 to 64.3 tok/s, and agent-session decode rose from 70.2 to 82.3. Draft acceptance was better (53-65% against 35-64%), but DFlash2 drafts up to 8 tokens at a time, so it throws more of them away. I call it a wash and stayed on MTP, which is also what Strata picks on its own.</p>
+<p><strong>A bigger prompt chunk.</strong> <code>STRATA_GFX12_CHUNK=1</code> raises the prompt chunk from 16,384 to 32,768 tokens, and the log promises 3,495 extra cache slots. Those slots never showed up. The prompt path borrowed 9.55 GiB from the expert cache instead of 4.97 GiB, so every long prompt evicted about twice as many experts. Short-chat decode went down. The automatic default of 8,192 borrows 2.94 GiB and is the right choice here.</p>
+<p><strong><code>TUNE=quick</code>.</strong> Two runs with a quick kernel tune landed inside the noise of the untuned config. This is not the same thing as the calibration tool, which is where the real gain came from.</p>
+<p><strong>Smaller KV cache.</strong> The KV cache is already int8. A 4-bit KV cache would win back about 1,510 expert cache slots, but it puts long-context recall at risk. Long context is the reason to run a 262K window at all, so I did not go below int8.</p>
+<h2 id="two-settings-that-crash-looped-the-engine">Two settings that crash-looped the engine</h2>
+<p><strong><code>hipblaslt_table=on</code>.</strong> Strata v0.2.13 turns this setting into a bare <code>--hipblaslt-table</code> flag, which the engine rejects. It prints its help text and exits, and the container restarts forever.</p>
+<p><strong>A list in <code>STRATA_SET</code>.</strong> This variable takes one <code>key=value</code> pair. I passed a comma-separated list, and the engine got it as one string, failed to parse it, and exited in a loop.</p>
+<p>Both were worse than they sound, because Strata saves every launch setting into its preset files and applies them again on the next boot. Fixing the <code>.env</code> file and recreating the container does not remove a bad setting. You have to edit the saved preset too. The same stickiness has one upside: it is the supported way to set an option that the container entrypoint does not expose. Launch once with the flag, let the launcher save it, then start the service again.</p>
+<h2 id="parked-conversations">Parked conversations</h2>
+<p>Strata can park a conversation’s KV state, so the next turn does not read the whole prompt again. At int8 KV it costs about 6 KB per token: 226 MiB for a 38,965-token conversation, about 1.5 GiB for a full 262K one. A second turn that re-sent the same 38,965-token prefix came back in 1.0 s, against 13.5 s for the first turn.</p>
+<p>That speed-up depends on the prompt prefix staying identical. A proxy that injects a timestamp or a request ID into every prompt breaks the match, and reuse drops to zero. The cache also lives in RAM, so a restart clears it.</p>
+<h2 id="how-it-compares">How it compares</h2>
+<p>When I tuned this, my NVIDIA GB10 box ran the same model at about 54 tok/s. That box used a different engine (vLLM) and a different 4-bit quantization, so it is not a clean A/B, but the single Radeon card came out ahead. <a href="https://github.com/ExTV/strata-5090-4070">A public reference build</a> with an RTX 5090 plus an RTX 4070 Ti SUPER, 48 GB of VRAM across two cards, is still about 2.3 times faster. Nothing left in Strata’s settings looks like it closes that gap on one card.</p>
+<h2 id="what-i-have-not-measured">What I have not measured</h2>
+<p>Everything above is speed. I have not yet run my own quality tests on this setup: no long-context recall test at depth, no tool-call pass rate. ISTA-DASLab’s model card reports that IQ3_S matches the full-precision model on AIME25 (100.00) and scores 92.93 against 91.92 on GPQA-Diamond, but those are their numbers, not mine. A long-context recall test is next, because 3.5 bits per weight and a 262K window is exactly where I expect trouble first.</p>
+<p>I would run a larger quantization if I had the RAM. IQ3_S is the smallest one I would run on this host. In daily use as an agent worker, the quality is good, and I am happy with it.</p>
+<h2 id="a-month-later-slower-then-fixed">A month later: slower, then fixed</h2>
+<p>Before I published this, I ran the same benchmark against the live server again on 2026-12-13. It came back much slower: 46.6 tok/s short-chat decode, against 76.2 in November.</p>
+<p>My first re-run was not clean. Another of my agent sessions sent 22 requests to this model while the benchmark ran. I moved that session to a different model, and from then on I checked my LLM proxy log for each run. The proxy logged no other requests to this model during any run in this section. I did not check the proxy log for the November runs.</p>
+<p>The cause was in the engine log. Strata saves each calibration result under a hardware key. The key holds the GPU, the CPU, the RAM size, the model, the context size, and whether picture input is on. On 2026-11-23 I turned on picture input, and the VM also saw less RAM than before (57 GB, not 61 GB). The key changed, so the engine stopped using the saved calibration, and it gave no warning.</p>
+<p>The engine started 11 CPU pool workers, its default for 12 cores, in place of the 2 that I had tuned. The environment variable that I set for the worker count did nothing, because the container never reads it.</p>
+<p>I ran <code>strata engine calibrate --measure</code> again with the current setup. It chose 7 workers and a faster expert cache swap policy. I measured 7 workers and 2 workers with the full benchmark, both with the new swap policy:</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th style="text-align: right">11 workers (no calibration)</th>
+<th style="text-align: right">7 workers (calibration)</th>
+<th style="text-align: right">2 workers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Short-chat decode (tok/s)</td>
+<td style="text-align: right">46.6</td>
+<td style="text-align: right">70.5</td>
+<td style="text-align: right">73.6</td>
+</tr>
+<tr>
+<td>Agent-session decode (tok/s)</td>
+<td style="text-align: right">60.1</td>
+<td style="text-align: right"><strong>81.2</strong></td>
+<td style="text-align: right">73.5</td>
+</tr>
+<tr>
+<td>Agent-session worst run (tok/s)</td>
+<td style="text-align: right">46.2</td>
+<td style="text-align: right"><strong>70.0</strong></td>
+<td style="text-align: right">57.6</td>
+</tr>
+<tr>
+<td>32K prompt (tok/s)</td>
+<td style="text-align: right">2,783</td>
+<td style="text-align: right">2,807</td>
+<td style="text-align: right">2,813</td>
+</tr>
+<tr>
+<td>First token, short chat</td>
+<td style="text-align: right">0.63 s</td>
+<td style="text-align: right">0.45 s</td>
+<td style="text-align: right">0.46 s</td>
+</tr>
+</tbody>
+</table>
+<p>Seven workers and two workers are close on short chat. The difference is inside the range of the runs. Seven workers are faster in agent sessions, and their worst agent turn is much better, so I kept 7. The speed is back to the November numbers, with picture input on and the 250 W power limit still in place.</p>
+<p>The lesson: after you change picture input, RAM or context size, run the calibration again. The engine does not tell you that the old one stopped applying.</p>
+<h2 id="two-slots">Two slots</h2>
+<p>One slot means a second request waits for the first. So I tried two slots, with the calibrated settings. I ran both settings back to back on 2026-12-14 with the same benchmark, and the proxy logged no other requests to the model. The test sends two requests at the same time and adds up their speed.</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th style="text-align: right">1 slot</th>
+<th style="text-align: right">2 slots</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Experts on the card</td>
+<td style="text-align: right">10,852</td>
+<td style="text-align: right">7,003</td>
+</tr>
+<tr>
+<td>Short-chat decode (tok/s)</td>
+<td style="text-align: right">54.0</td>
+<td style="text-align: right">57.9</td>
+</tr>
+<tr>
+<td>Agent-session decode (tok/s)</td>
+<td style="text-align: right">79.3</td>
+<td style="text-align: right">63.4</td>
+</tr>
+<tr>
+<td>32K prompt (tok/s)</td>
+<td style="text-align: right">2,800</td>
+<td style="text-align: right">2,511</td>
+</tr>
+<tr>
+<td>First token, short chat</td>
+<td style="text-align: right">0.47 s</td>
+<td style="text-align: right">0.63 s</td>
+</tr>
+<tr>
+<td>Two requests at once, total (tok/s)</td>
+<td style="text-align: right">47.3</td>
+<td style="text-align: right">37.1</td>
+</tr>
+</tbody>
+</table>
+<p>The second slot took 3.8 GiB of VRAM from the expert cache. With fewer experts on the card, more tokens wait on system RAM. Two requests at once got less total speed with two slots than with one. Agent sessions, long prompts and first tokens all got slower. On this card, one slot is the right choice.</p>
+<p>Short-chat decode is the least steady number in this note. Each short-chat test makes only 100 tokens, and single runs went from 35 to 100 tok/s. The 1-slot short-chat median was 70.5 in one run and 54.0 in the next, with the same settings. Agent-session decode was steady: 81.2 and 79.3. That is why the headline number on this note is the agent-session number.</p>
+</article></main><footer class="site-footer"><div class="container"><div class="bsl-circuit-divider" aria-hidden="true"><span class="line"></span><span class="trace"></span><span class="node"></span><span class="trace"></span><span class="line"></span></div><p class="motto">Enable · <em>Influence</em> · <span class="pink">Inspire</span></p><p>&copy; 2026 BitSparkLabs · <a href="/rss.xml">RSS</a> · <a href="https://github.com/bitsparklabs" rel="me noopener">GitHub</a> · No trackers</p></div></footer></body></html>
